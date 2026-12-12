@@ -18,10 +18,11 @@ the full minidata set.
 
 ## Photometry subset
 
-The `sparc4-minidata-photometry.zip` archive contains the CR3 observations from
-channel 1 on 2023-06-05, together with the matching dome flats and zero frames.
-Its [filelist](./filelist.sparc4-minidata-photometry.txt) references the images
-in the full minidata set.
+The `sparc4-minidata-photometry.zip` archive contains observations of CR3,
+a field rich in stars, from channel 1 on 2023-06-05, together with the matching
+dome flats and zero frames. Its
+[filelist](./filelist.sparc4-minidata-photometry.txt) references the images in
+the full minidata set.
 
 ## Downloading files with Astropy
 

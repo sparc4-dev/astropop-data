@@ -22,7 +22,8 @@ DATASET_DESCRIPTIONS = {
         "Single-channel Hilt 652 polarization sequence with matching calibrations."
     ),
     "sparc4-minidata-photometry": (
-        "Single-channel CR3 photometry sequence with matching calibrations."
+        "Star-rich CR3 photometry field from single-channel SPARC4 observations, "
+        "with matching calibrations."
     ),
 }
 
