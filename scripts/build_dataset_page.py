@@ -11,6 +11,20 @@ DOWNLOADS_DIR = SITE_DIR / "downloads"
 RAW_GITHUB_ROOT = (
     "https://raw.githubusercontent.com/sparc4-dev/astropop-data/main"
 )
+DATASET_DESCRIPTIONS = {
+    "opd_ixon_bc_hd5980": (
+        "HD 5980 photometry tutorial observations from OPD, with bias and flat frames."
+    ),
+    "sparc4-minidata": (
+        "Full SPARC4 pipeline minidata with observations from all four channels."
+    ),
+    "sparc4-minidata-polarimetry": (
+        "Single-channel Hilt 652 polarization sequence with matching calibrations."
+    ),
+    "sparc4-minidata-photometry": (
+        "Single-channel CR3 photometry sequence with matching calibrations."
+    ),
+}
 
 
 def visible_files(directory: Path) -> list[Path]:
@@ -86,6 +100,20 @@ def archive_member_path(dataset: Path, archive_name: str, source: Path) -> Path:
     return Path("raw_images") / archive_name / relative
 
 
+def dataset_description(archive_name: str, dataset: Path) -> str:
+    if archive_name in DATASET_DESCRIPTIONS:
+        return DATASET_DESCRIPTIONS[archive_name]
+
+    readme = dataset / "README.md"
+    if readme.is_file():
+        for paragraph in readme.read_text(encoding="utf-8").split("\n\n"):
+            text = " ".join(line.strip() for line in paragraph.splitlines()).strip()
+            if text and not text.startswith("#"):
+                return text.split(". ", 1)[0].rstrip(".") + "."
+
+    return f"{archive_name} dataset assembled from its filelist."
+
+
 def build_page() -> None:
     datasets = [
         (path, dataset_filelists(path))
@@ -125,9 +153,12 @@ def build_page() -> None:
             manifest_url = (
                 f"{RAW_GITHUB_ROOT}/{quote(manifest_path, safe='/')}"
             )
+            description = dataset_description(archive_name, dataset)
             entries.append(
-                f'<li><a href="{escape(link, quote=True)}">{escape(archive_name)}.zip</a> '
-                f'(<a href="{escape(manifest_url, quote=True)}">filelist</a>)</li>'
+                f"<tr><th scope=\"row\">{escape(archive_name)}</th>"
+                f"<td>{escape(description)}</td>"
+                f'<td><a href="{escape(link, quote=True)}">ZIP</a></td>'
+                f'<td><a href="{escape(manifest_url, quote=True)}">filelist</a></td></tr>'
             )
 
     SITE_DIR.mkdir(parents=True, exist_ok=True)
@@ -142,8 +173,12 @@ def build_page() -> None:
         "<body>\n"
         "  <main>\n"
         "    <h1>Astropop datasets</h1>\n"
-        "    <p>Download a dataset as a ZIP archive:</p>\n"
-        f"    <ul>{''.join(entries)}</ul>\n"
+        "    <p>Dataset descriptions, ZIP archives, and filelists:</p>\n"
+        "    <table>\n"
+        "      <thead><tr><th>Dataset</th><th>Description</th><th>Download</th>"
+        "<th>Filelist</th></tr></thead>\n"
+        f"      <tbody>{''.join(entries)}</tbody>\n"
+        "    </table>\n"
         "    <h2>Download a ZIP with Astropy</h2>\n"
         "    <p>This example downloads the polarimetry archive:</p>\n"
         "    <pre><code>from astropy.utils.data import download_file\n"
