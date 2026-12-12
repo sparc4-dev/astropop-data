@@ -1,0 +1,16 @@
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000260_zero.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000261_zero.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000262_zero.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000689_cr3.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000690_cr3.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000691_cr3.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000692_cr3.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000693_cr3.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000694_cr3.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000695_cr3.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000696_cr3.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000697_cr3.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000698_cr3.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000913_dflat.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000914_dflat.fits?raw=true
+https://github.com/sparc4-dev/astropop-data/blob/main/raw_images/sparc4-minidata/sparc4acs1/20230605/20230605_s4c1_000915_dflat.fits?raw=true
