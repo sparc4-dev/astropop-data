@@ -25,7 +25,23 @@ DATASET_DESCRIPTIONS = {
         "Star-rich CR3 photometry field from single-channel SPARC4 observations, "
         "with matching calibrations."
     ),
+    "sparc4-minidata-lc": (
+        "SPARC4 photometric time-series observations of TOI 1853 from all four channels."
+    ),
+    "sparc4-minidata-lc-channel1": (
+        "SPARC4 photometric time-series observations of TOI 1853 from channel 1."
+    ),
 }
+
+
+def format_size(size: int) -> str:
+    units = ("B", "KiB", "MiB", "GiB", "TiB")
+    value = float(size)
+    for unit in units:
+        if value < 1024 or unit == units[-1]:
+            return f"{value:.1f} {unit}" if unit != "B" else f"{size} B"
+        value /= 1024
+    raise RuntimeError(f"Unable to format file size: {size}")
 
 
 def visible_files(directory: Path) -> list[Path]:
@@ -159,6 +175,7 @@ def build_page() -> None:
                 f"<tr><th scope=\"row\">{escape(archive_name)}</th>"
                 f"<td>{escape(description)}</td>"
                 f'<td><a href="{escape(link, quote=True)}">ZIP</a></td>'
+                f"<td>{format_size(zip_path.stat().st_size)}</td>"
                 f'<td><a href="{escape(manifest_url, quote=True)}">filelist</a></td></tr>'
             )
 
@@ -216,7 +233,7 @@ def build_page() -> None:
         '    <div class="table-scroll">\n'
         "      <table>\n"
         "        <thead><tr><th>Dataset</th><th>Description</th><th>Download</th>"
-        "<th>Filelist</th></tr></thead>\n"
+        "<th>ZIP size</th><th>Filelist</th></tr></thead>\n"
         f"        <tbody>{''.join(entries)}</tbody>\n"
         "      </table>\n"
         "    </div>\n"

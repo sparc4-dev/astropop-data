@@ -14,7 +14,10 @@ duplicating those images in the repository.
 
 See the [SPARC4 minidata guide](./raw_images/sparc4-minidata/README.md) for
 dataset selections and an Astropy example for downloading files from a
-filelist.
+filelist. The [SPARC4 photometric time-series minidata guide](./raw_images/sparc4-minidata-lc/README.md)
+describes the complete and channel 1 filelists.
+
+The GitHub Pages download table shows each ZIP archive's size.
 
 ## Downloading with Astropy
 
